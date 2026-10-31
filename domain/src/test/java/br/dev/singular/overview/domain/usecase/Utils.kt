@@ -2,10 +2,12 @@ package br.dev.singular.overview.domain.usecase
 
 import br.dev.singular.overview.domain.model.Catalog
 import br.dev.singular.overview.domain.model.Credits
+import br.dev.singular.overview.domain.model.Episode
 import br.dev.singular.overview.domain.model.Media
 import br.dev.singular.overview.domain.model.MediaType
 import br.dev.singular.overview.domain.model.MovieDetails
 import br.dev.singular.overview.domain.model.PersonDetails
+import br.dev.singular.overview.domain.model.Season
 import br.dev.singular.overview.domain.model.Suggestion
 import br.dev.singular.overview.domain.model.TvShowDetails
 import br.dev.singular.overview.domain.model.User
@@ -110,5 +112,26 @@ fun createUserMock(): User {
         name = "Celeste Beaumont",
         email = "celeste@example.com",
         photoUrl = "https://example.com/photo.jpg"
+    )
+}
+
+fun createEpisodeMock(episodeNumber: Int = 1): Episode {
+    return Episode(
+        id = 1205142L,
+        name = "Episode $episodeNumber",
+        episodeNumber = episodeNumber,
+        runtime = 27,
+        stillPath = "/still.jpg",
+    )
+}
+
+fun createSeasonMock(seasonNumber: Int = 1): Season {
+    return Season(
+        id = 78415L,
+        tvShowTitle = "Fleabag",
+        numberOfSeasons = 2,
+        name = "Season $seasonNumber",
+        seasonNumber = seasonNumber,
+        episodes = listOf(createEpisodeMock()),
     )
 }

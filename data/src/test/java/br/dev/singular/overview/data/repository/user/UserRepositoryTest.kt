@@ -93,7 +93,7 @@ class UserRepositoryTest {
     }
 
     @Test
-    fun `execute should sign out and clear the cached predictions`() = runTest {
+    fun `execute should sign out and clear cached predictions`() = runTest {
         // Act
         sut.execute()
 

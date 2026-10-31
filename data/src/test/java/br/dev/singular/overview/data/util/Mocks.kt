@@ -2,11 +2,13 @@ package br.dev.singular.overview.data.util
 
 import br.dev.singular.overview.data.model.CatalogDataModel
 import br.dev.singular.overview.data.model.CreditsDataModel
+import br.dev.singular.overview.data.model.EpisodeDataModel
 import br.dev.singular.overview.data.model.MediaDataModel
 import br.dev.singular.overview.data.model.MediaDataType
 import br.dev.singular.overview.data.model.MediaListDataModel
 import br.dev.singular.overview.data.model.MovieDetailsDataModel
 import br.dev.singular.overview.data.model.PersonDetailsDataModel
+import br.dev.singular.overview.data.model.SeasonDataModel
 import br.dev.singular.overview.data.model.SuggestionDataModel
 import br.dev.singular.overview.data.model.TvShowDetailsDataModel
 import br.dev.singular.overview.data.model.UserDataModel
@@ -111,4 +113,19 @@ val fakeUserDataModel = UserDataModel(
     name = "Celeste Beaumont",
     email = "celeste@example.com",
     photoUrl = "https://example.com/photo.jpg"
+)
+
+val fakeEpisodeDataModel = EpisodeDataModel(
+    id = 1205142L,
+    name = "Episódio 1",
+    episodeNumber = 1,
+    runtime = 27,
+    stillPath = "/vlFDprUHK2yNBDsbIXsFNP8ludv.jpg",
+)
+
+val fakeSeasonDataModel = SeasonDataModel(
+    id = 78415L,
+    name = "Temporada 1",
+    seasonNumber = 1,
+    episodes = listOf(fakeEpisodeDataModel),
 )

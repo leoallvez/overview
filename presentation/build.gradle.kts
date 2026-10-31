@@ -18,9 +18,9 @@ extensions.configure<LibraryExtension> {
     }
 
     buildTypes {
-            release {
-                stringField("DEBUG_BANNER_ID", "")
-            }
+        release {
+            stringField("DEBUG_BANNER_ID", "")
+        }
         debug {
             stringField("DEBUG_BANNER_ID", "ca-app-pub-3940256099942544/6300978111")
         }

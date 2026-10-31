@@ -1,6 +1,7 @@
 package br.dev.singular.overview.presentation.ui.utils.mappers
 
 import br.dev.singular.overview.presentation.BuildConfig
+import java.util.Locale
 
 internal fun buildImageFullURL(path: String) = "${BuildConfig.IMG_URL}$path"
 
@@ -23,3 +24,6 @@ internal fun formatRuntime(runtime: Int): String {
         if (minutes > 0 || hours == 0) append("${minutes}min")
     }.trim()
 }
+
+internal fun formatVoteAverage(voteAverage: Double): String =
+    String.format(Locale.US, "%.1f", voteAverage)

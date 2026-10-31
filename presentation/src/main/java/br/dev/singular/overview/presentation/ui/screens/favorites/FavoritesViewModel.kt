@@ -27,8 +27,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class FavoritesViewModel @Inject constructor(
-    dispatcher: CoroutineDispatcher,
-    useCase: IObserveFavoritesUseCase
+    private val dispatcher: CoroutineDispatcher,
+    private val useCase: IObserveFavoritesUseCase,
 ) : BaseMediaPagingViewModel() {
 
     private val favorites = MutableStateFlow<List<Media>?>(null)

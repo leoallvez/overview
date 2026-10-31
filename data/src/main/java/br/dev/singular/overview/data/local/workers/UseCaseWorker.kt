@@ -22,7 +22,10 @@ abstract class UseCaseWorker<T>(
 
     private fun handleFailure(type: FailType): Result {
         val throwable = (type as? FailType.Exception)?.throwable
-        Timber.e(throwable, "Worker ${this::class.simpleName} failed: $type (attempt $runAttemptCount)")
+        Timber.e(
+            throwable,
+            "Worker ${this::class.simpleName} failed: $type (attempt $runAttemptCount)"
+        )
         return if (throwable is IOException && runAttemptCount < MAX_RETRY_ATTEMPTS) {
             Result.retry()
         } else {

@@ -5,5 +5,6 @@ import br.dev.singular.overview.domain.model.Credits
 
 internal fun CreditsDataModel.toDomain() = Credits(
     cast = cast.toDomain(),
-    crew = crew.toDomain()
+    crew = crew.toDomain(),
+    guests = guests.toDomain()
 )
