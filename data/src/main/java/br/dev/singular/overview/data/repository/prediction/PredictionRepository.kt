@@ -28,6 +28,7 @@ class PredictionRepository @Inject constructor(
                 val model = response.data.copy(id = input.id, type = input.type)
                 model.toDomain().also { if (it is Prediction.Available) localSource.insert(model) }
             }
+
             is DataResult.Error -> Prediction.Error
         }
     }

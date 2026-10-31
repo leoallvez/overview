@@ -104,6 +104,7 @@
     <string name="cancel">Abbrechen</string>
     <string name="login_required_title">Anmeldung erforderlich</string>
     <string name="login_required_message">Melde dich an, um diesen Titel in deinen Favoriten zu speichern.</string>
+    <string name="seasons_login_required_message">Melde dich an, um Staffeln und Episoden als angesehen zu markieren.</string>
     <string name="favorite_added_title">Zu Favoriten hinzugefügt</string>
     <string name="taste_prediction_title">KI-Analyse</string>
     <string name="taste_prediction_no_data">Noch keine Daten</string>
@@ -116,4 +117,17 @@
     <string name="taste_prediction_error_title">Analyse fehlgeschlagen</string>
     <string name="taste_prediction_error_description">Die Vorhersage konnte nicht erstellt werden. Versuche es erneut.</string>
     <string name="taste_prediction_login_description">Melde dich an, damit die KI deine Favoriten analysieren und deine Affinität zu diesem Titel einschätzen kann.</string>
+    <string name="episodes_title">Episoden</string>
+    <string name="season_number">Staffel %1$d</string>
+    <string name="season_progress">%1$d von %2$d</string>
+    <string name="mark_season">Staffel markieren</string>
+    <string name="unmark_season">Staffel abwählen</string>
+    <string name="episodes_sign_in_hint">Melde dich an, um deinen Fortschritt zu verfolgen</string>
+    <string name="episodes_premieres">Premiere am %s</string>
+    <string name="episodes_watched">Gesehen</string>
+    <string name="episodes_mark">Markieren</string>
+    <string name="episode_watched_title">E%1$d gesehen</string>
+    <string name="episode_watched_message">%1$d von %2$d in Staffel %3$d</string>
+    <string name="season_watched_title">Staffel %1$d gesehen</string>
+    <string name="season_watched_message">Alle %1$d Episoden markiert</string>
 </resources>

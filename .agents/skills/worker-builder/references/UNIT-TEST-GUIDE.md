@@ -61,7 +61,8 @@ class MyFeatureCacheWorkerTest {
 
 ## Scheduler Tests
 
-`CacheWorkSchedulerTest` mocks `WorkManager` and verifies that `schedule()` enqueues each worker with
+`CacheWorkSchedulerTest` mocks `WorkManager` and verifies that `schedule()` enqueues each worker
+with
 its unique work name and policy. Workers that require network must also have their constraint
 asserted by capturing the request.
 

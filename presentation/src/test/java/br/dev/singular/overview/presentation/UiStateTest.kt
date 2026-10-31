@@ -1,10 +1,38 @@
 package br.dev.singular.overview.presentation
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Test
 
 class UiStateTest {
+
+    @Test
+    fun `dataOrNull should return data when state is Success`() {
+        // arrange
+        val state: UiState<Int> = UiState.Success(42)
+
+        // assert
+        assertEquals(42, state.dataOrNull)
+    }
+
+    @Test
+    fun `dataOrNull should return null when state is Loading`() {
+        // arrange
+        val state: UiState<Int> = UiState.Loading()
+
+        // assert
+        assertNull(state.dataOrNull)
+    }
+
+    @Test
+    fun `dataOrNull should return null when state is Error`() {
+        // arrange
+        val state: UiState<Int> = UiState.Error()
+
+        // assert
+        assertNull(state.dataOrNull)
+    }
 
     @Test
     fun `mapSuccess should transform the data of a Success state`() {

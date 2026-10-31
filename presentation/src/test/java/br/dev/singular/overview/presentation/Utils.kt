@@ -4,12 +4,14 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavOptionsBuilder
 import br.dev.singular.overview.domain.model.Catalog
 import br.dev.singular.overview.domain.model.Credits
+import br.dev.singular.overview.domain.model.Episode
 import br.dev.singular.overview.domain.model.Genre
 import br.dev.singular.overview.domain.model.Media
 import br.dev.singular.overview.domain.model.MediaType
 import br.dev.singular.overview.domain.model.MovieDetails
 import br.dev.singular.overview.domain.model.PersonDetails
 import br.dev.singular.overview.domain.model.QueryState
+import br.dev.singular.overview.domain.model.Season
 import br.dev.singular.overview.domain.model.TvShowDetails
 import br.dev.singular.overview.domain.model.User
 import br.dev.singular.overview.domain.model.Video
@@ -143,6 +145,26 @@ fun createUserUiModelMock() = UserUiModel(
     name = "Celeste Beaumont",
     email = "celeste@example.com",
     photoURL = "https://example.com/photo.jpg"
+)
+
+fun createEpisodeMock(
+    episodeNumber: Int = 1,
+    runtime: Int = 27,
+) = Episode(
+    id = 1205142L,
+    name = "Episode $episodeNumber",
+    episodeNumber = episodeNumber,
+    runtime = runtime,
+    stillPath = "/vlFDprUHK2yNBDsbIXsFNP8ludv.jpg",
+)
+
+fun createSeasonMock(seasonNumber: Int = 1) = Season(
+    id = 78415L,
+    tvShowTitle = "Fleabag",
+    numberOfSeasons = 2,
+    name = "Season $seasonNumber",
+    seasonNumber = seasonNumber,
+    episodes = listOf(createEpisodeMock()),
 )
 
 class NavigationWrapperMock : INavigationWrapper {

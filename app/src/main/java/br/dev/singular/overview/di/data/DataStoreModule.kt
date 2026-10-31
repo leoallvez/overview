@@ -30,5 +30,5 @@ object DataStoreModule {
             defaultValue = false
         )
     }
-
 }
+

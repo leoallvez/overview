@@ -4,13 +4,25 @@
     "media": {
       "original_title": "The Matrix",
       "type": "movie",
-      "genres": ["Science Fiction", "Action"]
+      "genres": [
+        "Science Fiction",
+        "Action"
+      ]
     },
     "favorites": {
       "titles": [
-        { "original_title": "Fight Club", "type": "movie" },
-        { "original_title": "Breaking Bad", "type": "tv" },
-        { "original_title": "Interstellar", "type": "movie" }
+        {
+          "original_title": "Fight Club",
+          "type": "movie"
+        },
+        {
+          "original_title": "Breaking Bad",
+          "type": "tv"
+        },
+        {
+          "original_title": "Interstellar",
+          "type": "movie"
+        }
       ],
       "genres": {
         "Drama": 3,

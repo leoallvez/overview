@@ -4,6 +4,7 @@ import br.dev.singular.overview.data.model.CatalogDataModel
 import br.dev.singular.overview.data.model.MediaDataPage
 import br.dev.singular.overview.data.model.MovieDetailsDataModel
 import br.dev.singular.overview.data.model.PersonDetailsDataModel
+import br.dev.singular.overview.data.model.SeasonDataModel
 import br.dev.singular.overview.data.model.TvShowDetailsDataModel
 import br.dev.singular.overview.data.model.VideoDataModel
 import br.dev.singular.overview.data.model.WatchProvidersDataModel
@@ -40,6 +41,14 @@ interface TmdbApiService {
         @Query(value = "append_to_response")
         appendToResponse: String = "credits,similar"
     ): ApiResp<TvShowDetailsDataModel>
+
+    @GET(value = "tv/{tv_id}/season/{season_number}")
+    suspend fun getTvShowSeason(
+        @Path(value = "tv_id", encoded = true)
+        tvId: Long,
+        @Path(value = "season_number", encoded = true)
+        seasonNumber: Int
+    ): ApiResp<SeasonDataModel>
 
     @GET(value = "movie/{api_id}")
     suspend fun getMovieDetailsById(

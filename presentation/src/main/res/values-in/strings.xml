@@ -104,6 +104,7 @@
     <string name="cancel">Batal</string>
     <string name="login_required_title">Perlu masuk</string>
     <string name="login_required_message">Masuk untuk menyimpan judul ini ke favorit Anda.</string>
+    <string name="seasons_login_required_message">Masuk untuk menandai musim dan episode sebagai sudah ditonton.</string>
     <string name="favorite_added_title">Ditambahkan ke favorit</string>
     <string name="taste_prediction_title">Analisis AI</string>
     <string name="taste_prediction_no_data">Belum ada data</string>
@@ -116,4 +117,17 @@
     <string name="taste_prediction_error_title">Analisis gagal</string>
     <string name="taste_prediction_error_description">Tidak dapat membuat prediksi. Coba lagi.</string>
     <string name="taste_prediction_login_description">Masuk agar AI dapat menganalisis Favorit Anda dan memperkirakan afinitas Anda dengan judul ini.</string>
+    <string name="episodes_title">Episode</string>
+    <string name="season_number">Musim %1$d</string>
+    <string name="season_progress">%1$d dari %2$d</string>
+    <string name="mark_season">Tandai musim</string>
+    <string name="unmark_season">Hapus tanda musim</string>
+    <string name="episodes_sign_in_hint">Login untuk melacak progres</string>
+    <string name="episodes_premieres">Tayang perdana %s</string>
+    <string name="episodes_watched">Ditonton</string>
+    <string name="episodes_mark">Tandai</string>
+    <string name="episode_watched_title">E%1$d ditonton</string>
+    <string name="episode_watched_message">%1$d dari %2$d di musim %3$d</string>
+    <string name="season_watched_title">Musim %1$d ditonton</string>
+    <string name="season_watched_message">Semua %1$d episode ditandai</string>
 </resources>

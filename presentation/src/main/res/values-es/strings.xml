@@ -104,6 +104,7 @@
     <string name="cancel">Cancelar</string>
     <string name="login_required_title">Inicio de sesión necesario</string>
     <string name="login_required_message">Inicia sesión para guardar este título en tus favoritos.</string>
+    <string name="seasons_login_required_message">Inicia sesión para marcar temporadas y episodios como vistos.</string>
     <string name="favorite_added_title">Añadido a favoritos</string>
     <string name="taste_prediction_title">Análisis de la IA</string>
     <string name="taste_prediction_no_data">Aún no hay datos</string>
@@ -116,4 +117,17 @@
     <string name="taste_prediction_error_title">Error en el análisis</string>
     <string name="taste_prediction_error_description">No se pudo generar la predicción. Inténtalo de nuevo.</string>
     <string name="taste_prediction_login_description">Inicia sesión para que la IA analice tus Favoritos y estime tu afinidad con este título.</string>
+    <string name="episodes_title">Episodios</string>
+    <string name="season_number">Temporada %1$d</string>
+    <string name="season_progress">%1$d de %2$d</string>
+    <string name="mark_season">Marcar temporada</string>
+    <string name="unmark_season">Desmarcar temporada</string>
+    <string name="episodes_sign_in_hint">Inicia sesión para seguir tu progreso</string>
+    <string name="episodes_premieres">Se estrena el %s</string>
+    <string name="episodes_watched">Visto</string>
+    <string name="episodes_mark">Marcar</string>
+    <string name="episode_watched_title">E%1$d visto</string>
+    <string name="episode_watched_message">%1$d de %2$d en la temporada %3$d</string>
+    <string name="season_watched_title">Temporada %1$d vista</string>
+    <string name="season_watched_message">Los %1$d episodios marcados</string>
 </resources>
