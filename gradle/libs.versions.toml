@@ -40,7 +40,7 @@ network-response-adapter = "5.0.0"
 retrofit = "3.0.0"
 
 # UI
-coil = "3.6.3"
+coil = "3.7.0"
 lucide = "2.2.1"
 
 # Testing
