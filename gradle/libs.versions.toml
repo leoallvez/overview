@@ -27,7 +27,7 @@ paging-runtime-ktx = "3.5.3"
 room = "2.8.5"
 
 # Firebase
-firebase-bom = "35.2.0"
+firebase-bom = "35.3.0"
 
 # Auth
 credentials = "1.6.0"
