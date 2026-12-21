@@ -7,7 +7,7 @@ serialization = "1.13.0"
 
 # Android Core
 agp = "9.4.1"
-core-ktx = "1.19.1"
+core-ktx = "1.20.0"
 
 # Compose
 activity-compose = "1.13.0"
