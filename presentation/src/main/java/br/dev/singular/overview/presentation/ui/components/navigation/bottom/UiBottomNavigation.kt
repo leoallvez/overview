@@ -17,7 +17,6 @@ import br.dev.singular.overview.presentation.R
 import br.dev.singular.overview.presentation.ui.components.UiDivider
 import br.dev.singular.overview.presentation.ui.components.icon.UiIcon
 import br.dev.singular.overview.presentation.ui.components.icon.style.UiIconSource
-import br.dev.singular.overview.presentation.ui.components.text.UiText
 import br.dev.singular.overview.presentation.ui.theme.Background
 import br.dev.singular.overview.presentation.ui.utils.UiComponentPreview
 import br.dev.singular.overview.presentation.ui.utils.UiPlaceholder
@@ -36,7 +35,7 @@ fun UiBottomNavigation(
         )
         topSlot()
         NavigationBar(
-            modifier = Modifier.height(dimensionResource(R.dimen.spacing_17x)),
+            modifier = Modifier.height(dimensionResource(R.dimen.spacing_14x)),
             containerColor = Background,
             windowInsets = WindowInsets(0)
         ) {
@@ -46,11 +45,13 @@ fun UiBottomNavigation(
                 val scaleState = UiBottomNavigationDefaults.animateNavScales(selected = selected)
                 NavigationBarItem(
                     icon = {
+                        val title = stringResource(item.title)
                         UiIcon(
                             source = UiIconSource.vector(item.icon),
                             color = color,
+                            contentDescription = title,
                             modifier = Modifier
-                                .size(dimensionResource(R.dimen.spacing_6x))
+                                .size(dimensionResource(R.dimen.spacing_7x))
                                 .graphicsLayer {
                                     scaleX = scaleState.iconScale.value
                                     scaleY = scaleState.iconScale.value
@@ -60,16 +61,6 @@ fun UiBottomNavigation(
                     colors = NavigationBarItemDefaults.colors(
                         indicatorColor = Background
                     ),
-                    label = {
-                        UiText(
-                            text = stringResource(item.title),
-                            color = color,
-                            modifier = Modifier.graphicsLayer {
-                                scaleX = scaleState.labelScale.value
-                                scaleY = scaleState.labelScale.value
-                            }
-                        )
-                    },
                     selected = selected,
                     onClick = { state.onSelectItem(item) }
                 )

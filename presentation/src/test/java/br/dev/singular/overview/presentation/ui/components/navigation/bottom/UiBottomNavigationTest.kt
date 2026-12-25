@@ -6,8 +6,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import br.dev.singular.overview.presentation.NavigationWrapperMock
@@ -90,9 +90,9 @@ class UiBottomNavigationTest {
             UiBottomNavigation(state = stateMock)
         }
 
-        rule.onNodeWithText("Home").assertIsDisplayed()
-        rule.onNodeWithText("Search").assertIsDisplayed()
-        rule.onNodeWithText("Favorites").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Home").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Search").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Favorites").assertIsDisplayed()
     }
 
     @Test
@@ -103,7 +103,7 @@ class UiBottomNavigationTest {
             UiBottomNavigation(state = stateMock)
         }
 
-        rule.onNodeWithText("Search").performClick()
+        rule.onNodeWithContentDescription("Search").performClick()
 
         assert(navMock.activeRoute == Destination.Search.route)
     }
@@ -118,7 +118,7 @@ class UiBottomNavigationTest {
             UiBottomNavigation(state = stateMock)
         }
 
-        rule.onNodeWithText("Home").performClick()
+        rule.onNodeWithContentDescription("Home").performClick()
 
         assert(!navMock.wasNavigateCalled)
     }
@@ -130,9 +130,9 @@ class UiBottomNavigationTest {
             UiBottomNavigation(state = UiBottomNavigationState())
         }
 
-        rule.onNodeWithText("Search").performClick()
+        rule.onNodeWithContentDescription("Search").performClick()
 
-        rule.onNodeWithText("Search").assertIsSelected()
-        rule.onNodeWithText("Home").assertIsNotSelected()
+        rule.onNodeWithContentDescription("Search").assertIsSelected()
+        rule.onNodeWithContentDescription("Home").assertIsNotSelected()
     }
 }

@@ -11,22 +11,18 @@ import androidx.compose.runtime.State
  * Holds the animated scale values of a bottom navigation item.
  *
  * @param iconScale The animated scale applied to the item icon.
- * @param labelScale The animated scale applied to the item label.
  */
 @Stable
 internal class UiBottomNavigationScaleState(
-    val iconScale: State<Float>,
-    val labelScale: State<Float>,
+    val iconScale: State<Float>
 )
 
 /**
  * Contains the default values used by [UiBottomNavigation].
  */
 internal object UiBottomNavigationDefaults {
-    private const val SELECTED_ICON_SCALE = 1.15f
+    private const val SELECTED_ICON_SCALE = 1.35f
     private const val UNSELECTED_ICON_SCALE = 1.0f
-    private const val SELECTED_LABEL_SCALE = 1.1f
-    private const val UNSELECTED_LABEL_SCALE = 1.0f
 
     private val SelectedScaleAnimationSpec = spring<Float>(
         dampingRatio = Spring.DampingRatioMediumBouncy,
@@ -56,14 +52,8 @@ internal object UiBottomNavigationDefaults {
             animationSpec = animationSpec,
             label = "BottomNavIconScale",
         )
-        val labelScale = animateFloatAsState(
-            targetValue = if (selected) SELECTED_LABEL_SCALE else UNSELECTED_LABEL_SCALE,
-            animationSpec = animationSpec,
-            label = "BottomNavLabelScale",
-        )
         return UiBottomNavigationScaleState(
-            iconScale = iconScale,
-            labelScale = labelScale,
+            iconScale = iconScale
         )
     }
 }
