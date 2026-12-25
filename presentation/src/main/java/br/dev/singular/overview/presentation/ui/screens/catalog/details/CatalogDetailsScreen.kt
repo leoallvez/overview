@@ -231,7 +231,7 @@ private fun SearchToggleButton(isSearchOpen: Boolean, onClick: () -> Unit) {
     UiIconButton(
         iconStyle = UiIconStyle(
             source = UiIconSource.vector(icon),
-            sizeRes = R.dimen.spacing_5x,
+            sizeRes = R.dimen.spacing_6x,
             descriptionRes = descriptionRes
         ),
         onClick = onClick
