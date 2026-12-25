@@ -62,6 +62,9 @@ import br.dev.singular.overview.domain.usecase.user.IUserSessionUseCase
 import br.dev.singular.overview.domain.usecase.user.UserSessionUseCase
 import br.dev.singular.overview.presentation.di.domain.DiscoverMediaUseCase
 import br.dev.singular.overview.presentation.di.domain.SearchMediaUseCase
+import br.dev.singular.overview.domain.usecase.episode.IGetEpisodeDetailsUseCase
+import br.dev.singular.overview.domain.usecase.episode.GetEpisodeDetailsUseCase
+import br.dev.singular.overview.data.repository.episode.EpisodeRemoteRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -70,6 +73,13 @@ import dagger.hilt.components.SingletonComponent
 @Module
 @InstallIn(SingletonComponent::class)
 class UseCaseModule {
+
+    @Provides
+    fun provideGetEpisodeDetailsUseCase(
+        repo: EpisodeRemoteRepository
+    ): IGetEpisodeDetailsUseCase {
+        return GetEpisodeDetailsUseCase(getter = repo)
+    }
 
     @Provides
     fun provideDeleteSuggestionsUseCase(

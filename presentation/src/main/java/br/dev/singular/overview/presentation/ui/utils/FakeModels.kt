@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 import br.dev.singular.overview.presentation.R
 import br.dev.singular.overview.presentation.model.CatalogUiModel
 import br.dev.singular.overview.presentation.model.CreditsUiModel
+import br.dev.singular.overview.presentation.model.EpisodeDetailsUiModel
 import br.dev.singular.overview.presentation.model.EpisodeUiModel
 import br.dev.singular.overview.presentation.model.EpisodesSummaryUiModel
 import br.dev.singular.overview.presentation.model.GenreUiModel
@@ -333,3 +334,26 @@ fun fakeSeasonsScreenUiModel(
         isEpisodesLoading = isEpisodesLoading
     )
 }
+
+@Composable
+internal fun fakeEpisodeDetails(
+    isWatched: Boolean = false,
+    hasPrevious: Boolean = true,
+    hasNext: Boolean = true,
+): EpisodeDetailsUiModel = EpisodeDetailsUiModel(
+    title = stringResource(R.string.lorem_ipsum_short),
+    subtitle = "${stringResource(R.string.lorem_ipsum_short)} · S1 · E6",
+    overview = stringResource(R.string.lorem_ipsum_long),
+    airDate = "Jul 21, 2016",
+    duration = "27min",
+    stillPath = "",
+    voteAverage = "7.2",
+    voteCount = "(86)",
+    isWatched = isWatched,
+    hasPrevious = hasPrevious,
+    hasNext = hasNext,
+    guestStars = fakePeople(4),
+    crew = fakePeople(2),
+    previewDrawableRes = R.drawable.sample_episode
+)
+

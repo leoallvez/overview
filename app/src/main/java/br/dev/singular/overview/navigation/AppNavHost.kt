@@ -14,6 +14,7 @@ import br.dev.singular.overview.navigation.routes.personDetailsRoute
 import br.dev.singular.overview.navigation.routes.profileRoute
 import br.dev.singular.overview.navigation.routes.searchRoute
 import br.dev.singular.overview.navigation.routes.seasonsRoute
+import br.dev.singular.overview.navigation.routes.episodeDetailsRoute
 import br.dev.singular.overview.navigation.routes.selectCatalogRoute
 import br.dev.singular.overview.navigation.routes.selectGenreRoute
 import br.dev.singular.overview.navigation.routes.splashRoute
@@ -50,6 +51,7 @@ fun AppNavHost(
         youTubePlayerRoute(navi, setEdgeToEdge)
         personDetailsRoute(navi, flags.showAds)
         seasonsRoute(navi, snackbarHostState)
+        episodeDetailsRoute(navi, flags, snackbarHostState)
         favoritesRoute(navi, snackbarHostState)
         profileRoute(navi)
     }

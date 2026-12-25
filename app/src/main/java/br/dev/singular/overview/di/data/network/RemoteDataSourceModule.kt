@@ -26,10 +26,17 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import br.dev.singular.overview.data.network.source.IEpisodeRemoteDataSource
+import br.dev.singular.overview.data.network.source.EpisodeRemoteDataSource
 
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RemoteDataSourceModule {
+
+    @Binds
+    abstract fun bindEpisodeDataSource(
+        impl: EpisodeRemoteDataSource
+    ): IEpisodeRemoteDataSource
 
     @Binds
     abstract fun bindMediaRemoteDataSource(

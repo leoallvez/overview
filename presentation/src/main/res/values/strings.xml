@@ -131,4 +131,7 @@
     <string name="episode_watched_message">%1$d of %2$d in season %3$d</string>
     <string name="season_watched_title">Season %1$d watched</string>
     <string name="season_watched_message">All %1$d episodes marked</string>
+    <string name="previous" tools:ignore="MissingTranslation">Previous</string>
+    <string name="next" tools:ignore="MissingTranslation">Next</string>
+    <string name="guest_stars" tools:ignore="MissingTranslation">Guest stars</string>
 </resources>

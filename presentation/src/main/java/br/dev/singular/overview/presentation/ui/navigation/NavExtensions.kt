@@ -9,3 +9,5 @@ fun NavBackStackEntry.getParams(): Pair<Long, String> {
 }
 
 fun NavBackStackEntry.getApiId(): Long = arguments?.getLong(Destination.ID_PARAM) ?: 0
+
+fun NavBackStackEntry.getInt(key: String) = arguments?.getInt(key) ?: 0
