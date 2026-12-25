@@ -18,7 +18,12 @@ class CatalogRemoteRepositoryTest {
     @Test
     fun `getAll should return mapped catalogs from api`() = runTest {
         // arrange
-        coEvery { dataSource.getAllFromApi() } returns listOf(CatalogDataModel(id = 1, name = "Netflix"))
+        coEvery { dataSource.getAllFromApi() } returns listOf(
+            CatalogDataModel(
+                id = 1,
+                name = "Netflix"
+            )
+        )
 
         // act
         val result = sut.getAll()

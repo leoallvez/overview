@@ -104,6 +104,7 @@
     <string name="cancel">취소</string>
     <string name="login_required_title">로그인이 필요합니다</string>
     <string name="login_required_message">이 작품을 즐겨찾기에 저장하려면 로그인하세요.</string>
+    <string name="seasons_login_required_message">시즌과 에피소드를 시청함으로 표시하려면 로그인하세요.</string>
     <string name="favorite_added_title">즐겨찾기에 추가됨</string>
     <string name="taste_prediction_title">AI 분석</string>
     <string name="taste_prediction_no_data">아직 데이터가 없습니다</string>
@@ -116,4 +117,17 @@
     <string name="taste_prediction_error_title">분석에 실패했습니다</string>
     <string name="taste_prediction_error_description">예측을 생성할 수 없습니다. 다시 시도해 주세요.</string>
     <string name="taste_prediction_login_description">로그인하면 AI가 즐겨찾기를 분석하고 이 작품과의 친밀도를 추정합니다.</string>
+    <string name="episodes_title">에피소드</string>
+    <string name="season_number">시즌 %1$d</string>
+    <string name="season_progress">%1$d/%2$d</string>
+    <string name="mark_season">시즌 표시</string>
+    <string name="unmark_season">시즌 표시 해제</string>
+    <string name="episodes_sign_in_hint">로그인하고 시청 기록을 관리하세요</string>
+    <string name="episodes_premieres">%s 첫 방송</string>
+    <string name="episodes_watched">시청함</string>
+    <string name="episodes_mark">표시</string>
+    <string name="episode_watched_title">E%1$d 시청함</string>
+    <string name="episode_watched_message">시즌 %3$d의 %1$d/%2$d</string>
+    <string name="season_watched_title">시즌 %1$d 시청함</string>
+    <string name="season_watched_message">에피소드 %1$d개 모두 표시됨</string>
 </resources>

@@ -136,7 +136,7 @@ class GetPredictionUseCaseTest {
     fun `invoke should count the genres of every favorite`() = runTest {
         // arrange
         val list = (2L..13L).map { createMediaMock().copy(id = it, genres = listOf("Drama")) } +
-            createMediaMock().copy(id = 14L, genres = listOf("Drama", "Crime"))
+                createMediaMock().copy(id = 14L, genres = listOf("Drama", "Crime"))
         every { favorites.observe() } returns flowOf(list)
         val input = slot<PredictionInput>()
         coEvery { getter.getByParam(capture(input)) } returns Prediction.Error

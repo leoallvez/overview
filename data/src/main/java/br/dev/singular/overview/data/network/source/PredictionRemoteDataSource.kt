@@ -29,6 +29,7 @@ class PredictionRemoteDataSource @Inject constructor(
             is DataResult.Success -> DataResult.Success(
                 PredictionDataModel(affinityPercentage = result.data.toPercentage())
             )
+
             is DataResult.Error -> DataResult.Error()
         }
     }
@@ -55,7 +56,7 @@ class PredictionRemoteDataSource @Inject constructor(
         val AFFINITY_QUESTION = JevQuestion(
             type = "score",
             instructions = "Based on the user's favorite titles and genres, " +
-                "how much would the user enjoy the media?",
+                    "how much would the user enjoy the media?",
             criteria = listOf(
                 "The user would not enjoy it at all",
                 "The user would probably not enjoy it",

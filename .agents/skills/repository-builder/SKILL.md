@@ -5,12 +5,12 @@ metadata:
   author: Singular
   version: "1.0"
   keywords:
-  - data
-  - repository
-  - mapping
-  - persistence
-  - remote
-  - local
+    - data
+    - repository
+    - mapping
+    - persistence
+    - remote
+    - local
 ---
 
 ## Core Workflow
@@ -45,12 +45,18 @@ logic.
 - **Coordination:** A single repository can coordinate multiple data sources (e.g., API + Room).
 - **Mapping:** Data models from API/Database MUST be mapped to domain entities before returning.
   Mappers should reside in `util/mappers`.
-- **Parallelism:** Use `coroutineScope` and `async` when fetching independent data from multiple
-  sources.
-- **Result Handling:** Handle `DataResult.Error` gracefully, usually returning `null` or an empty
-  list depending on the contract.
+- **Parallelism:** When combining two independent `DataResult` calls that must both succeed, use
+  `zipDataResults` (from `br.dev.singular.overview.data.network.source`), which runs both calls
+  concurrently via `coroutineScope`/`async`, cancels the second call if the first fails, and returns
+  `null` on error. For other parallel combinations (e.g., more than two calls or non-`DataResult`
+  sources), use `coroutineScope` and `async` directly.
+- **Result Handling:** Always handle `DataResult` with an exhaustive `when (val response = ...)`
+  expression (avoid `as? DataResult.Success`), returning `null` or an empty list on
+  `DataResult.Error` depending on the contract.
 
-## Code Example
+## Code Examples
+
+### Single Source with Fallback
 
 ```kotlin
 class AppleRepository @Inject constructor(
@@ -67,6 +73,23 @@ class AppleRepository @Inject constructor(
             }
             is DataResult.Error -> localDataSource.getById(id)?.toDomain()
         }
+    }
+}
+```
+
+### Parallel `DataResult` Calls
+
+```kotlin
+class AppleDetailRepository @Inject constructor(
+    private val appleDataSource: IAppleRemoteDataSource,
+    private val orchardDataSource: IOrchardRemoteDataSource,
+) : GetById<AppleDetail> {
+
+    override suspend fun getById(id: Long): AppleDetail? = zipDataResults(
+        first = { appleDataSource.getById(id) },
+        second = { orchardDataSource.getByAppleId(id) },
+    ) { apple, orchard ->
+        apple.toDomain(orchardName = orchard.name)
     }
 }
 ```

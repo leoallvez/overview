@@ -7,6 +7,7 @@ import br.dev.singular.overview.domain.usecase.FailType
 import br.dev.singular.overview.domain.usecase.UseCaseState
 import br.dev.singular.overview.domain.usecase.media.IGetTvShowDetailsByIdUseCase
 import br.dev.singular.overview.presentation.UiState
+import br.dev.singular.overview.presentation.dataOrNull
 import br.dev.singular.overview.presentation.model.MediaDetailsUiModel
 import br.dev.singular.overview.presentation.ui.screens.media.IMediaDetailsDelegate
 import br.dev.singular.overview.presentation.ui.screens.media.tvshow.interaction.TvShowDetailsIntent
@@ -76,7 +77,7 @@ class TvShowDetailsViewModel @Inject constructor(
     private fun UiState<MediaDetailsUiModel.TvShow?>.withIsLiked(
         isLiked: Boolean
     ): UiState<MediaDetailsUiModel.TvShow?> {
-        val media = (this as? UiState.Success)?.data ?: return this
+        val media = dataOrNull ?: return this
         return UiState.Success(media.copy(metadata = media.metadata.copy(isLiked = isLiked)))
     }
 

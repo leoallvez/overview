@@ -76,10 +76,10 @@ middle of the scale.
 Favorites are stored in Firestore under `users/{userId}/favorites`. Since the Jev integration, each
 document also stores:
 
-| Field            | Type            | Source                                                   |
-|------------------|-----------------|----------------------------------------------------------|
-| `original_title` | string          | `MediaDetailsUiModel.metadata.originalTitle`             |
-| `genres`         | array of string | Genre `originalName`, or the translated `name` if empty  |
+| Field            | Type            | Source                                                  |
+|------------------|-----------------|---------------------------------------------------------|
+| `original_title` | string          | `MediaDetailsUiModel.metadata.originalTitle`            |
+| `genres`         | array of string | Genre `originalName`, or the translated `name` if empty |
 
 Both are written when the media is favorited from the details screen, the only place where
 favorites are added. Documents saved earlier don't have them: they are read with empty values, so
@@ -99,11 +99,11 @@ tap.
 
 ## Configuration
 
-| `BuildConfig` field | Value                                       |
-|---------------------|---------------------------------------------|
-| `JEV_API_URL`       | `https://api.typesafe.ai/`                  |
-| `JEV_API_KEY`       | `OVER_JEV_API_KEY` environment variable     |
-| `JEV_MODEL`         | `jev-1.13.0`                                |
+| `BuildConfig` field | Value                                   |
+|---------------------|-----------------------------------------|
+| `JEV_API_URL`       | `https://api.typesafe.ai/`              |
+| `JEV_API_KEY`       | `OVER_JEV_API_KEY` environment variable |
+| `JEV_MODEL`         | `jev-1.13.0`                            |
 
 To test it locally:
 
@@ -125,23 +125,23 @@ the TMDB key and locale interceptors.
 
 ## Affected Files
 
-| Module          | File                                                    | Role                                       |
-|-----------------|---------------------------------------------------------|--------------------------------------------|
-| `:domain`       | `model/Media.kt`                                        | `originalTitle` and `genres`               |
-| `:domain`       | `model/PredictionInput.kt`                              | Media, favorites and genre count           |
-| `:domain`       | `usecase/prediction/GetPredictionUseCase.kt`            | Favorites selection and genre count        |
-| `:data`         | `network/JevApiService.kt`                              | Jev endpoint                               |
-| `:data`         | `network/interceptor/JevAuthInterceptor.kt`             | `Authorization` header                     |
-| `:data`         | `network/request/JevRequest.kt`                         | Request body                               |
-| `:data`         | `network/response/JevResponse.kt`                       | Response body                              |
-| `:data`         | `network/source/PredictionRemoteDataSource.kt`          | Question, request and score conversion     |
-| `:data`         | `network/source/FavoriteRemoteDataSource.kt`            | `original_title` and `genres` in Firestore |
-| `:data`         | `repository/prediction/PredictionRepository.kt`         | Cache                                      |
-| `:data`         | `util/mappers/domainToData/PredictionInput.kt`          | Original title fallback for favorites      |
-| `:presentation` | `ui/utils/mappers/uiToDomain/MediaDetails.kt`           | Original title and genres from the details |
-| `:presentation` | `ui/components/prediction/AiPredictionViewModel.kt`     | Card state                                 |
-| `:app`          | `di/data/ApiModule.kt`                                  | Jev Retrofit client                        |
-| `:app`          | `di/domain/UseCaseModule.kt`                            | Use case dependencies                      |
+| Module          | File                                                | Role                                       |
+|-----------------|-----------------------------------------------------|--------------------------------------------|
+| `:domain`       | `model/Media.kt`                                    | `originalTitle` and `genres`               |
+| `:domain`       | `model/PredictionInput.kt`                          | Media, favorites and genre count           |
+| `:domain`       | `usecase/prediction/GetPredictionUseCase.kt`        | Favorites selection and genre count        |
+| `:data`         | `network/JevApiService.kt`                          | Jev endpoint                               |
+| `:data`         | `network/interceptor/JevAuthInterceptor.kt`         | `Authorization` header                     |
+| `:data`         | `network/request/JevRequest.kt`                     | Request body                               |
+| `:data`         | `network/response/JevResponse.kt`                   | Response body                              |
+| `:data`         | `network/source/PredictionRemoteDataSource.kt`      | Question, request and score conversion     |
+| `:data`         | `network/source/FavoriteRemoteDataSource.kt`        | `original_title` and `genres` in Firestore |
+| `:data`         | `repository/prediction/PredictionRepository.kt`     | Cache                                      |
+| `:data`         | `util/mappers/domainToData/PredictionInput.kt`      | Original title fallback for favorites      |
+| `:presentation` | `ui/utils/mappers/uiToDomain/MediaDetails.kt`       | Original title and genres from the details |
+| `:presentation` | `ui/components/prediction/AiPredictionViewModel.kt` | Card state                                 |
+| `:app`          | `di/data/ApiModule.kt`                              | Jev Retrofit client                        |
+| `:app`          | `di/domain/UseCaseModule.kt`                        | Use case dependencies                      |
 
 ## Changing the Prediction
 

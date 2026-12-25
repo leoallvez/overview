@@ -104,6 +104,7 @@
     <string name="cancel">Cancel</string>
     <string name="login_required_title">Sign in required</string>
     <string name="login_required_message">Sign in to save this title to your favorites.</string>
+    <string name="seasons_login_required_message">Sign in to mark seasons and episodes as watched.</string>
     <string name="favorite_added_title">Added to favorites</string>
     <string name="taste_prediction_title">AI analysis</string>
     <string name="taste_prediction_no_data">No data yet</string>
@@ -116,4 +117,21 @@
     <string name="taste_prediction_error_title">Analysis failed</string>
     <string name="taste_prediction_error_description">We couldn\'t generate your prediction.</string>
     <string name="taste_prediction_login_description">Sign in so the AI can analyze your Favorites and estimate your affinity with this title.</string>
+    <string name="episodes_title">Episodes</string>
+    <string name="season_number">Season %1$d</string>
+    <string name="season_progress">%1$d of %2$d</string>
+    <string name="mark_season">Mark season</string>
+    <string name="unmark_season">Unmark season</string>
+    <string name="episodes_sign_in_hint">Sign in to track progress</string>
+    <string name="episodes_premieres">Premieres %s</string>
+    <string name="episodes_watched">Watched</string>
+    <string name="episodes_mark">Mark</string>
+    <string name="episode_badge" translatable="false">E%1$d</string>
+    <string name="episode_watched_title">E%1$d watched</string>
+    <string name="episode_watched_message">%1$d of %2$d in season %3$d</string>
+    <string name="season_watched_title">Season %1$d watched</string>
+    <string name="season_watched_message">All %1$d episodes marked</string>
+    <string name="previous" tools:ignore="MissingTranslation">Previous</string>
+    <string name="next" tools:ignore="MissingTranslation">Next</string>
+    <string name="guest_stars" tools:ignore="MissingTranslation">Guest stars</string>
 </resources>

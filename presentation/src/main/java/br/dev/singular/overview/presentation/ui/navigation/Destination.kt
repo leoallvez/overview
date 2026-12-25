@@ -29,6 +29,19 @@ sealed class Destination(val route: String) {
         fun editRoute(id: Long) = "person-details/$id"
     }
 
+    object Seasons : Destination(
+        route = "seasons/{$ID_PARAM}"
+    ) {
+        fun editRoute(id: Long) = "seasons/$id"
+    }
+
+    object EpisodeDetails : Destination(
+        route = "episode-details/{$ID_PARAM}/{$SEASON_NUMBER_PARAM}/{$EPISODE_NUMBER_PARAM}"
+    ) {
+        fun editRoute(tvShowId: Long, seasonNumber: Int, episodeNumber: Int) =
+            "episode-details/$tvShowId/$seasonNumber/$episodeNumber"
+    }
+
     object ChangeCatalog : Destination(
         route = "change-catalog",
     )
@@ -50,5 +63,7 @@ sealed class Destination(val route: String) {
         const val TYPE_PARAM = "type"
         const val VIDEO_KEY_PARAM = "videoKey"
         const val BACKSTACK_PARAM = "backstack"
+        const val SEASON_NUMBER_PARAM = "seasonNumber"
+        const val EPISODE_NUMBER_PARAM = "episodeNumber"
     }
 }

@@ -5,6 +5,9 @@ import androidx.compose.ui.res.stringResource
 import br.dev.singular.overview.presentation.R
 import br.dev.singular.overview.presentation.model.CatalogUiModel
 import br.dev.singular.overview.presentation.model.CreditsUiModel
+import br.dev.singular.overview.presentation.model.EpisodeDetailsUiModel
+import br.dev.singular.overview.presentation.model.EpisodeUiModel
+import br.dev.singular.overview.presentation.model.EpisodesSummaryUiModel
 import br.dev.singular.overview.presentation.model.GenreUiModel
 import br.dev.singular.overview.presentation.model.MediaDetailsUiModel
 import br.dev.singular.overview.presentation.model.MediaExtrasUiModel
@@ -14,6 +17,7 @@ import br.dev.singular.overview.presentation.model.MediaUiType
 import br.dev.singular.overview.presentation.model.PersonDetailsUiModel
 import br.dev.singular.overview.presentation.model.PersonUiModel
 import br.dev.singular.overview.presentation.model.QueryUiState
+import br.dev.singular.overview.presentation.model.SeasonUiModel
 import br.dev.singular.overview.presentation.model.UserUiModel
 import br.dev.singular.overview.presentation.model.VideoUiModel
 import kotlinx.collections.immutable.ImmutableList
@@ -193,6 +197,14 @@ internal fun fakeMovieDetails() = MediaDetailsUiModel.Movie(
     directors = listOf("Director 1", "Director 2").toImmutableList()
 )
 
+internal fun fakeEpisodesSummary() = EpisodesSummaryUiModel(
+    showId = 1L,
+    numberOfSeasons = 5,
+    numberOfEpisodes = 62,
+    isReleased = true,
+    releaseDate = "12/12/2014"
+)
+
 @Composable
 internal fun fakeTvShowDetails() = MediaDetailsUiModel.TvShow(
     metadata = fakeMediaMetadata(),
@@ -206,8 +218,7 @@ internal fun fakeTvShowDetails() = MediaDetailsUiModel.TvShow(
         similar = fakeMedias(),
         catalogs = fakeCatalogs(20)
     ),
-    numberOfSeasons = 5,
-    numberOfEpisodes = 62,
+    episodesSummary = fakeEpisodesSummary(),
     creators = listOf("Creator 1", "Creator 2").toImmutableList(),
     runtimePerEpisode = "49min"
 )
@@ -277,3 +288,72 @@ internal fun fakeUser() = UserUiModel(
     photoURL = "https://imagens.com/user.jpg",
     previewDrawableRes = R.drawable.sample_profile
 )
+
+internal fun fakeEpisode() = EpisodeUiModel(
+    number = 1,
+    title = "Lorem ipsum dolor",
+    previewDrawableRes = R.drawable.sample_episode,
+    duration = "52min",
+    imageURL = "https://imagens.com/episode.jpg",
+)
+
+@Composable
+internal fun fakeEpisodes(count: Int = 10): ImmutableList<EpisodeUiModel> {
+    val base = fakeEpisode()
+    return buildList {
+        repeat(count) { index ->
+            add(
+                base.copy(
+                    number = index + 1,
+                    title = stringResource(R.string.lorem_ipsum_short),
+                    duration = "${45 + index}min"
+                )
+            )
+        }
+    }.toImmutableList()
+}
+
+@Composable
+fun fakeSeasonsScreenUiModel(
+    isEpisodesLoading: Boolean = false,
+    isAllWatched: Boolean = false
+): SeasonUiModel {
+    val episodes = fakeEpisodes(50)
+    val watchedEpisodes = if (isAllWatched) {
+        episodes.map { it.number }
+    } else {
+        listOf(1, 2, 3, 4, 5)
+    }
+    return SeasonUiModel(
+        tvShowTitle = stringResource(R.string.lorem_ipsum_short),
+        numberOfSeasons = 7,
+        selectedSeason = 1,
+        episodes = episodes,
+        watchedEpisodes = watchedEpisodes.toImmutableList(),
+        progressPercentage = if (isAllWatched) 1f else 0.5f,
+        isEpisodesLoading = isEpisodesLoading
+    )
+}
+
+@Composable
+internal fun fakeEpisodeDetails(
+    isWatched: Boolean = false,
+    hasPrevious: Boolean = true,
+    hasNext: Boolean = true,
+): EpisodeDetailsUiModel = EpisodeDetailsUiModel(
+    title = stringResource(R.string.lorem_ipsum_short),
+    subtitle = "${stringResource(R.string.lorem_ipsum_short)} · S1 · E6",
+    overview = stringResource(R.string.lorem_ipsum_long),
+    airDate = "Jul 21, 2016",
+    duration = "27min",
+    stillPath = "",
+    voteAverage = "7.2",
+    voteCount = "(86)",
+    isWatched = isWatched,
+    hasPrevious = hasPrevious,
+    hasNext = hasNext,
+    guestStars = fakePeople(4),
+    crew = fakePeople(2),
+    previewDrawableRes = R.drawable.sample_episode
+)
+

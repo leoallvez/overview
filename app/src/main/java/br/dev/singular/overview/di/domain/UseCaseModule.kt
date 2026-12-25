@@ -12,7 +12,9 @@ import br.dev.singular.overview.data.repository.media.MediaFavoriteRepository
 import br.dev.singular.overview.data.repository.media.MediaRemoteRepository
 import br.dev.singular.overview.data.repository.media.MovieDetailsRemoteRepository
 import br.dev.singular.overview.data.repository.media.TvShowDetailsRemoteRepository
+import br.dev.singular.overview.data.repository.media.WatchedTvShowRepository
 import br.dev.singular.overview.data.repository.prediction.PredictionRepository
+import br.dev.singular.overview.data.repository.season.SeasonRemoteRepository
 import br.dev.singular.overview.data.repository.user.UserRepository
 import br.dev.singular.overview.di.data.CatalogTooltip
 import br.dev.singular.overview.domain.usecase.CatalogQueryStateUseCase
@@ -44,6 +46,14 @@ import br.dev.singular.overview.domain.usecase.media.SearchRemoteMediasUseCase
 import br.dev.singular.overview.domain.usecase.media.ToggleFavoriteUseCase
 import br.dev.singular.overview.domain.usecase.prediction.GetPredictionUseCase
 import br.dev.singular.overview.domain.usecase.prediction.IGetPredictionUseCase
+import br.dev.singular.overview.domain.usecase.season.GetSeasonUseCase
+import br.dev.singular.overview.domain.usecase.season.IGetSeasonUseCase
+import br.dev.singular.overview.domain.usecase.season.IMarkSeasonWatchedUseCase
+import br.dev.singular.overview.domain.usecase.season.IObserveWatchedTvShowUseCase
+import br.dev.singular.overview.domain.usecase.season.IToggleEpisodeWatchedUseCase
+import br.dev.singular.overview.domain.usecase.season.MarkSeasonWatchedUseCase
+import br.dev.singular.overview.domain.usecase.season.ObserveWatchedTvShowUseCase
+import br.dev.singular.overview.domain.usecase.season.ToggleEpisodeWatchedUseCase
 import br.dev.singular.overview.domain.usecase.suggestion.DeleteSuggestionsUseCase
 import br.dev.singular.overview.domain.usecase.suggestion.GetAllSuggestionsUseCase
 import br.dev.singular.overview.domain.usecase.suggestion.IDeleteSuggestionsUseCase
@@ -52,17 +62,25 @@ import br.dev.singular.overview.domain.usecase.user.IUserSessionUseCase
 import br.dev.singular.overview.domain.usecase.user.UserSessionUseCase
 import br.dev.singular.overview.presentation.di.domain.DiscoverMediaUseCase
 import br.dev.singular.overview.presentation.di.domain.SearchMediaUseCase
+import br.dev.singular.overview.domain.usecase.episode.IGetEpisodeDetailsUseCase
+import br.dev.singular.overview.domain.usecase.episode.GetEpisodeDetailsUseCase
+import br.dev.singular.overview.data.repository.episode.EpisodeRemoteRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 class UseCaseModule {
 
-    @Singleton
+    @Provides
+    fun provideGetEpisodeDetailsUseCase(
+        repo: EpisodeRemoteRepository
+    ): IGetEpisodeDetailsUseCase {
+        return GetEpisodeDetailsUseCase(getter = repo)
+    }
+
     @Provides
     fun provideDeleteSuggestionsUseCase(
         repo: SuggestionRepository
@@ -70,7 +88,6 @@ class UseCaseModule {
         return DeleteSuggestionsUseCase(getter = repo, deleter = repo)
     }
 
-    @Singleton
     @Provides
     fun provideGetAllSuggestionsUseCase(
         suggestionRepo: SuggestionRepository,
@@ -82,7 +99,6 @@ class UseCaseModule {
         )
     }
 
-    @Singleton
     @Provides
     @DiscoverMediaUseCase
     fun provideDiscoverRemoteMediasUseCase(
@@ -91,7 +107,6 @@ class UseCaseModule {
         return DiscoverRemoteMediasUseCase(getter = repo)
     }
 
-    @Singleton
     @Provides
     @SearchMediaUseCase
     fun provideSearchRemoteMediasUseCase(
@@ -100,7 +115,6 @@ class UseCaseModule {
         return SearchRemoteMediasUseCase(getter = repo)
     }
 
-    @Singleton
     @Provides
     fun provideGetPersonDetailsByIdUseCase(
         repo: PersonDetailsRepository
@@ -108,7 +122,6 @@ class UseCaseModule {
         return GetPersonDetailsByIdUseCase(getter = repo)
     }
 
-    @Singleton
     @Provides
     fun provideGetMovieDetailsByIdUseCase(
         repo: MovieDetailsRemoteRepository
@@ -116,7 +129,6 @@ class UseCaseModule {
         return GetMovieDetailsByIdUseCase(getter = repo)
     }
 
-    @Singleton
     @Provides
     fun provideGetTvShowDetailsByIdUseCase(
         repo: TvShowDetailsRemoteRepository
@@ -124,7 +136,6 @@ class UseCaseModule {
         return GetTvShowDetailsByIdUseCase(getter = repo)
     }
 
-    @Singleton
     @Provides
     fun provideGetAllCatalogUseCase(
         repo: CatalogRepository
@@ -132,7 +143,6 @@ class UseCaseModule {
         return GetAllCatalogUseCase(getter = repo)
     }
 
-    @Singleton
     @Provides
     fun provideSaveGenreUseCase(
         repoLocal: GenreLocalRepository,
@@ -141,7 +151,6 @@ class UseCaseModule {
         return SaveGenreUseCase(setter = repoLocal, getter = repoRemote)
     }
 
-    @Singleton
     @Provides
     fun provideFetchGenresByTypeUseCase(
         repo: GenreLocalRepository
@@ -149,7 +158,6 @@ class UseCaseModule {
         return FetchGenresByTypeUseCase(getter = repo)
     }
 
-    @Singleton
     @Provides
     fun provideDeleteCatalogUseCase(
         repo: CatalogRepository
@@ -157,7 +165,6 @@ class UseCaseModule {
         return DeleteCatalogUseCase(getter = repo, deleter = repo)
     }
 
-    @Singleton
     @Provides
     fun provideRefreshCatalogUseCase(
         repoLocal: CatalogRepository,
@@ -170,7 +177,6 @@ class UseCaseModule {
         )
     }
 
-    @Singleton
     @Provides
     fun provideCatalogTooltipDismissedUseCase(
         @CatalogTooltip repo: DataStoreRepository<Boolean>
@@ -178,7 +184,6 @@ class UseCaseModule {
         return CatalogTooltipDismissedUseCase(getter = repo, updater = repo)
     }
 
-    @Singleton
     @Provides
     fun provideCatalogQueryUseCase(
         repo: CatalogQueryLocalRepository
@@ -186,7 +191,6 @@ class UseCaseModule {
         return CatalogQueryStateUseCase(getter = repo, updater = repo, observer = repo)
     }
 
-    @Singleton
     @Provides
     fun provideUserSessionUseCase(
         repo: UserRepository
@@ -194,7 +198,6 @@ class UseCaseModule {
         return UserSessionUseCase(observer = repo, authenticator = repo, executor = repo)
     }
 
-    @Singleton
     @Provides
     fun provideToggleFavoriteUseCase(
         userRepo: UserRepository,
@@ -203,7 +206,6 @@ class UseCaseModule {
         return ToggleFavoriteUseCase(session = userRepo, updater = favoriteRepo)
     }
 
-    @Singleton
     @Provides
     fun provideObserveFavoritesUseCase(
         repo: MediaFavoriteRepository
@@ -211,12 +213,40 @@ class UseCaseModule {
         return ObserveFavoritesUseCase(observer = repo)
     }
 
-    @Singleton
     @Provides
     fun provideGetPredictionUseCase(
         repo: PredictionRepository,
         favoriteRepo: MediaFavoriteRepository
     ): IGetPredictionUseCase {
         return GetPredictionUseCase(getter = repo, favorites = favoriteRepo)
+    }
+
+    @Provides
+    fun provideGetSeasonUseCase(
+        repo: SeasonRemoteRepository
+    ): IGetSeasonUseCase {
+        return GetSeasonUseCase(getter = repo)
+    }
+
+
+    @Provides
+    fun provideToggleEpisodeWatchedUseCase(
+        repo: WatchedTvShowRepository
+    ): IToggleEpisodeWatchedUseCase {
+        return ToggleEpisodeWatchedUseCase(observer = repo, updater = repo)
+    }
+
+    @Provides
+    fun provideMarkSeasonWatchedUseCase(
+        repo: WatchedTvShowRepository
+    ): IMarkSeasonWatchedUseCase {
+        return MarkSeasonWatchedUseCase(observer = repo, updater = repo)
+    }
+
+    @Provides
+    fun provideObserveWatchedTvShowUseCase(
+        repo: WatchedTvShowRepository
+    ): IObserveWatchedTvShowUseCase {
+        return ObserveWatchedTvShowUseCase(observer = repo)
     }
 }

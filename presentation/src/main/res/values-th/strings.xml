@@ -104,6 +104,7 @@
     <string name="cancel">ยกเลิก</string>
     <string name="login_required_title">ต้องเข้าสู่ระบบ</string>
     <string name="login_required_message">เข้าสู่ระบบเพื่อบันทึกเรื่องนี้ไว้ในรายการโปรดของคุณ</string>
+    <string name="seasons_login_required_message">เข้าสู่ระบบเพื่อทำเครื่องหมายว่าซีซันและตอนต่างๆ ดูแล้ว</string>
     <string name="favorite_added_title">เพิ่มในรายการโปรดแล้ว</string>
     <string name="taste_prediction_title">การวิเคราะห์โดย AI</string>
     <string name="taste_prediction_no_data">ยังไม่มีข้อมูล</string>
@@ -116,4 +117,17 @@
     <string name="taste_prediction_error_title">การวิเคราะห์ล้มเหลว</string>
     <string name="taste_prediction_error_description">ไม่สามารถสร้างการคาดการณ์ได้ โปรดลองอีกครั้ง</string>
     <string name="taste_prediction_login_description">เข้าสู่ระบบเพื่อให้ AI วิเคราะห์รายการโปรดของคุณและประเมินว่าเรื่องนี้เข้ากับรสนิยมของคุณเพียงใด</string>
+    <string name="episodes_title">ตอน</string>
+    <string name="season_number">ซีซัน %1$d</string>
+    <string name="season_progress">%1$d จาก %2$d</string>
+    <string name="mark_season">ทำเครื่องหมายซีซัน</string>
+    <string name="unmark_season">ยกเลิกทำเครื่องหมายซีซัน</string>
+    <string name="episodes_sign_in_hint">เข้าสู่ระบบเพื่อติดตามความคืบหน้า</string>
+    <string name="episodes_premieres">ฉายตอนแรก %s</string>
+    <string name="episodes_watched">ดูแล้ว</string>
+    <string name="episodes_mark">ทำเครื่องหมาย</string>
+    <string name="episode_watched_title">E%1$d ดูแล้ว</string>
+    <string name="episode_watched_message">%1$d จาก %2$d ในซีซัน %3$d</string>
+    <string name="season_watched_title">ซีซัน %1$d ดูแล้ว</string>
+    <string name="season_watched_message">ทำเครื่องหมายครบทั้ง %1$d ตอนแล้ว</string>
 </resources>

@@ -104,6 +104,7 @@
     <string name="cancel">İptal</string>
     <string name="login_required_title">Giriş gerekli</string>
     <string name="login_required_message">Bu yapımı favorilerinize kaydetmek için giriş yapın.</string>
+    <string name="seasons_login_required_message">Sezonları ve bölümleri izlendi olarak işaretlemek için giriş yapın.</string>
     <string name="favorite_added_title">Favorilere eklendi</string>
     <string name="taste_prediction_title">Yapay Zekâ Analizi</string>
     <string name="taste_prediction_no_data">Henüz veri yok</string>
@@ -116,4 +117,17 @@
     <string name="taste_prediction_error_title">Analiz başarısız oldu</string>
     <string name="taste_prediction_error_description">Tahmin oluşturulamadı. Tekrar deneyin.</string>
     <string name="taste_prediction_login_description">Yapay zekânın Favorilerinizi analiz edip bu yapımla uyumunuzu tahmin edebilmesi için giriş yapın.</string>
+    <string name="episodes_title">Bölümler</string>
+    <string name="season_number">Sezon %1$d</string>
+    <string name="season_progress">%1$d / %2$d</string>
+    <string name="mark_season">Sezonu işaretle</string>
+    <string name="unmark_season">Sezon işaretini kaldır</string>
+    <string name="episodes_sign_in_hint">İlerlemeni takip etmek için giriş yap</string>
+    <string name="episodes_premieres">Prömiyer: %s</string>
+    <string name="episodes_watched">İzlendi</string>
+    <string name="episodes_mark">İşaretle</string>
+    <string name="episode_watched_title">E%1$d izlendi</string>
+    <string name="episode_watched_message">%3$d. sezonda %1$d / %2$d</string>
+    <string name="season_watched_title">Sezon %1$d izlendi</string>
+    <string name="season_watched_message">Tüm %1$d bölüm işaretlendi</string>
 </resources>

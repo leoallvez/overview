@@ -1,7 +1,7 @@
 # Pending Favorites Migration
 
-Temporary code introduced in **v4.0.0** to preserve the favorites of users upgrading from
-**v3.3.1 or older**, when favorites moved from the local Room database to Firebase Firestore.
+Temporary code introduced in **v4.0.0** to preserve the favorites of users upgrading from **v3.3.1
+or older**, when favorites moved from the local Room database to Firebase Firestore.
 
 It is meant to be removed in a version after v4.0.0, once the removal criteria below are met.
 The removal is tracked in [#876](https://github.com/leoallvez/overview/issues/876).
