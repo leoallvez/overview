@@ -5,17 +5,18 @@ metadata:
   author: Singular
   version: "1.0"
   keywords:
-  - data
-  - datasource
-  - remote
-  - local
-  - retrofit
-  - room
+    - data
+    - datasource
+    - remote
+    - local
+    - retrofit
+    - room
 ---
 
 ## Core Workflow
 
-- [ ] Step 1: Identify the type of Data Source (Remote or Local) and its dependencies (TmdbApiService or
+- [ ] Step 1: Identify the type of Data Source (Remote or Local) and its dependencies
+  (TmdbApiService or
   Dao). Ask the user for these details.
 - [ ] Step 2: Create a plan detailing the interface and implementation. Present it for approval
   before moving to the next steps.

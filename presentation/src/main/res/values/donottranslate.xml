@@ -13,6 +13,9 @@
     <string name="bottom_navigation">
         ca-app-pub-2674167083358956/4203722867
     </string>
+    <string name="episode_details_banner">
+        ca-app-pub-2674167083358956/5871583123
+    </string>
     <!--Separator-->
     <string name="separator">%1$s • %2$s</string>
     <string name="em_dash">%1$s - %2$s</string>

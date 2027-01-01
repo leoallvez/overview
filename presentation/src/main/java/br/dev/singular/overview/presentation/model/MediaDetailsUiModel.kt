@@ -20,12 +20,6 @@ data class MediaMetadataUiModel(
 )
 
 @Immutable
-data class CreditsUiModel(
-    val crew: ImmutableList<PersonUiModel>,
-    val cast: ImmutableList<PersonUiModel>,
-)
-
-@Immutable
 data class MediaExtrasUiModel(
     val videos: ImmutableList<VideoUiModel>,
     val genres: ImmutableList<GenreUiModel>,
@@ -56,8 +50,7 @@ sealed interface MediaDetailsUiModel {
         override val metadata: MediaMetadataUiModel,
         override val credits: CreditsUiModel,
         override val extras: MediaExtrasUiModel,
-        val numberOfSeasons: Int,
-        val numberOfEpisodes: Int,
+        val episodesSummary: EpisodesSummaryUiModel,
         val creators: ImmutableList<String>,
         val runtimePerEpisode: String,
         override val type: MediaUiType = MediaUiType.TV

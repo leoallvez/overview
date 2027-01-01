@@ -43,4 +43,11 @@ class MappersUtilsTest {
     fun `extractPath should return empty when the URL is blank`() {
         assertEquals("", extractPath(" "))
     }
+
+    @Test
+    fun `formatVoteAverage should format double with one decimal place`() {
+        assertEquals("7.7", formatVoteAverage(7.727))
+        assertEquals("8.5", formatVoteAverage(8.5))
+        assertEquals("8.0", formatVoteAverage(8.0))
+    }
 }

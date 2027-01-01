@@ -4,12 +4,16 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavOptionsBuilder
 import br.dev.singular.overview.domain.model.Catalog
 import br.dev.singular.overview.domain.model.Credits
+import br.dev.singular.overview.domain.model.Episode
+import br.dev.singular.overview.domain.model.EpisodeDetails
 import br.dev.singular.overview.domain.model.Genre
 import br.dev.singular.overview.domain.model.Media
 import br.dev.singular.overview.domain.model.MediaType
 import br.dev.singular.overview.domain.model.MovieDetails
+import br.dev.singular.overview.domain.model.Person
 import br.dev.singular.overview.domain.model.PersonDetails
 import br.dev.singular.overview.domain.model.QueryState
+import br.dev.singular.overview.domain.model.Season
 import br.dev.singular.overview.domain.model.TvShowDetails
 import br.dev.singular.overview.domain.model.User
 import br.dev.singular.overview.domain.model.Video
@@ -17,7 +21,6 @@ import br.dev.singular.overview.presentation.model.CatalogUiModel
 import br.dev.singular.overview.presentation.model.GenreUiModel
 import br.dev.singular.overview.presentation.model.MediaUiModel
 import br.dev.singular.overview.presentation.model.QueryUiState
-import br.dev.singular.overview.presentation.model.UserUiModel
 import br.dev.singular.overview.presentation.ui.navigation.INavigationWrapper
 import java.util.Date
 import java.util.UUID
@@ -138,11 +141,47 @@ fun createUserMock() = User(
     photoUrl = "https://example.com/photo.jpg"
 )
 
-fun createUserUiModelMock() = UserUiModel(
-    id = "uid",
-    name = "Celeste Beaumont",
-    email = "celeste@example.com",
-    photoURL = "https://example.com/photo.jpg"
+fun createEpisodeMock(
+    episodeNumber: Int = 1,
+    runtime: Int = 27,
+) = Episode(
+    id = 1205142L,
+    name = "Episode $episodeNumber",
+    episodeNumber = episodeNumber,
+    runtime = runtime,
+    stillPath = "/vlFDprUHK2yNBDsbIXsFNP8ludv.jpg",
+)
+
+fun createSeasonMock(seasonNumber: Int = 1) = Season(
+    id = 78415L,
+    tvShowTitle = "Fleabag",
+    numberOfSeasons = 2,
+    name = "Season $seasonNumber",
+    seasonNumber = seasonNumber,
+    episodes = listOf(createEpisodeMock()),
+)
+
+fun createEpisodeDetailsMock() = EpisodeDetails(
+    id = 1,
+    episodeName = "name",
+    tvShowTitle = "tvShowTitle",
+    overview = "overview",
+    airDate = "2023-01-01",
+    runtime = 45,
+    stillPath = "/still.jpg",
+    voteAverage = 8.5,
+    voteCount = 100,
+    credits = Credits(
+        guests = listOf(
+            Person(id = 1, name = "guest", order = 1, job = "", character = "", profilePath = "")
+        ),
+        crew = listOf(
+            Person(id = 2, name = "crew", order = 2, job = "", character = "", profilePath = "")
+        ),
+    ),
+    videos = listOf(),
+    seasonNumber = 1,
+    episodeNumber = 1
 )
 
 class NavigationWrapperMock : INavigationWrapper {

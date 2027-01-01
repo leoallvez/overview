@@ -49,7 +49,8 @@ class RefreshCatalogUseCaseTest {
 
         // assert
         assertEquals(UseCaseState.Success(Unit), result)
-        val expected = cached.copy(name = "Netflix Basic", logoPath = "new/logo", lastUpdate = today)
+        val expected =
+            cached.copy(name = "Netflix Basic", logoPath = "new/logo", lastUpdate = today)
         coVerify(exactly = 1) { updater.update(listOf(expected)) }
     }
 
